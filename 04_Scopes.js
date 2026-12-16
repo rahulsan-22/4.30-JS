@@ -21,6 +21,7 @@
 //   console.log(name2)
 //   console.log(name3)
 // }
+
 //!Global vs Script
 //*Only Varibles declared with var keyword are accessible through window object but script scope variables like let and const are not accessible through window object
 console.log(window.name1) //Raghu
