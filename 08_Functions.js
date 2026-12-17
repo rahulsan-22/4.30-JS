@@ -106,17 +106,17 @@
 // also known as lambda expressions.
 
 //*Example 1:
-let greet = () => {
-  console.log("Good Evening Guys 🥳")
-}
-greet()
+// let greet = () => {
+//   console.log("Good Evening Guys 🥳")
+// }
+// greet()
 
 //*Example 2:
-let div = (x,y) => {
-  console.log(x/y)
-}
-div(10,5)
-div(18, 6)
+// let div = (x,y) => {
+//   console.log(x/y)
+// }
+// div(10,5)
+// div(18, 6)
 
 //#Types (Based on return keyword)
 
@@ -124,10 +124,10 @@ div(18, 6)
 // If a arrow function returns a value by using return keyword it is referred as explicit return arrow function.
 
 //*Example :
-let findingSquare = (num)=> {
-  return num*num
-}
-console.log(findingSquare(2))
+// let findingSquare = (num) => {
+//   return num * num
+// }
+// console.log(findingSquare(2))
 
 //!2)Implicit Return Arrow Function
 // If a arrow function returns a value without using return keyword it is referred as implicit return arrow function.
@@ -135,16 +135,130 @@ console.log(findingSquare(2))
 // single line expressions
 
 //*Example :
-let findingCube = (num) => num*num*num
-console.log(findingCube(2))
+// let findingCube = (num) => num*num*num
+// console.log(findingCube(2))
 
 //!Behavior:
 
 //*i)Single Parameter (No need to wrap the parameters inside parenthesis)
-let quoteOfTheDay = quote => quote;
-let result = quoteOfTheDay("Dont waste the time thinking of the wasted time")
-console.log(result);
+// let quoteOfTheDay = quote => quote;
+// let result = quoteOfTheDay("Dont waste the time thinking of the wasted time")
+// console.log(result);
 
 //*ii)No Parameter (Skip parenthesis and replace it with underscore)
-let askQuestion = _ => "Hope you understood today's class"
-console.log(askQuestion())
+// let askQuestion = _ => "Hope you understood today's class"
+// console.log(askQuestion())
+
+//! iii)Immediately Invoked Function Expression (IIFE)
+// are those which are executed Immediately after their declaration/creation.
+// this type of functions needs to be wrapped inside parenthesis and should be called or invoked with the same pair of parenthesis.
+// single time use.
+// avoid global scope pollution.
+
+//*Example 1:
+// (() => {
+//   console.log("Im IIFE 🤩")
+// })();
+
+//*Example 2:
+// (function (a, b) {
+//   console.log(a + b)
+// })(5, 3);
+
+//*Example 3:
+// let result = ((trainer, subject) => {
+//   return "Hi There! Im " + trainer + " and i teach " + subject;
+// })("Monty", "Python");
+// console.log(result);
+
+//*Example 4:
+// (function demo() {
+//   var snacks = "samosa";
+//   console.log(snacks);
+// })();
+
+//!Higher Order Functions (HOF)
+// A function can be referred as HOF if one of the condition satisfy:
+// i)Function should accept another function as an argument.
+// ii)Function should return another function.
+
+//*1)Function should accept another function as an argument.
+
+//@Example 1:
+// function collectInfo(user, age, isMarried, fn) {
+//   return fn(user, age, isMarried) //displayInfo("Raghu", 25, true)
+// }
+// function displayInfo(user, age, isMarried) {
+//   console.log(user)
+//   console.log(age)
+//   console.log(isMarried)
+// }
+// collectInfo("Raghu", 25, true, displayInfo)
+
+//@Example 2:
+// const add = (a, b) => a + b
+// const sub = (a, b) => a - b
+// const mul = (a, b) => a * b
+// const div = (a, b) => a / b
+// const calculator = (a,b,fn) => {
+//   return fn(a,b) //add(10,20) //30
+// }
+// console.log(calculator(10,20,add))
+// console.log(calculator(10,20,sub))
+// console.log(calculator(10,20,mul))
+// console.log(calculator(10,20,div))
+
+//Note: The function which is passed as an argument to hof is called as callback function
+
+//* ii)Function should return another function.
+
+//$Example 1:
+function outer() {
+  console.log("Outer Function Executed");
+  return function inner() {
+    console.log("Inner Function Executed");
+  }
+}
+//#1st Way of executing
+let result = outer()
+result()
+//#2nd Way of executing (Currying)
+outer()()
+
+//$Example 2:
+let qspiders = () => {
+  let trainer = "Monty";
+  return () => {
+    let subject = "Python"
+    return () => {
+      let durationInDays = 90
+      return () => {
+        console.log("I am "+trainer+" i teach "+subject+" in"+durationInDays+" days")
+      }
+    }
+  }
+}
+//#1st Way of executing
+let step1 = qspiders()
+let step2 = step1()
+let step3 = step2()
+step3()
+
+//#2nd Way of executing (Currying)
+qspiders()()()()
+
+//$Example 3:
+function student(user) {
+  return function (age) {
+    return () => {
+      console.log("Myself "+user+" I am "+age+" years old")
+    }
+  }
+}
+//#1st Way of executing
+let s1 = student("Raghu")
+let s2 = s1(25)
+s2()
+
+//#2nd Way of executing (Currying)
+student("Raghu")(25)()
