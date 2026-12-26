@@ -54,7 +54,68 @@
 
 //! Immutable ?
 // Strings are immutable because once created they cannot be modified.
-let str = "Hi";
-console.log(str); //Hi
-str[1] = "a";
-console.log(str); //Hi
+// let str = "Hi";
+// console.log(str); //Hi
+// str[1] = "a";
+// console.log(str); //Hi
+
+//!Methods
+
+//!1)toLowerCase()
+let trainer = "Monty";
+console.log(trainer.toLowerCase()) //monty
+
+//!2)toUpperCase()
+let subject = "Python";
+console.log(subject.toUpperCase()) //PYTHON
+
+//!3)trim()
+let famousPersons = "   Raghu   Shyam  "
+console.log(famousPersons.trim()) //Raghu   Shyam
+
+//!4)at(index)
+//@ Returns the character present at the given index.
+//@ Supports Negative Indexing.
+let snacks = "Samosa";
+console.log(snacks.at(2)) //m
+console.log(snacks.at(-1)) //a
+console.log(snacks.at(6)) //undefined
+
+//!5)slice(startIndex,endIndex)
+//@ extracts portion of a string and returns a new string.
+//@ extraction always takes place from left to right side.
+//@ startIndex is included whereas endIndex is excluded.
+//@ Negative index values are supported.
+//@ If startIndex is greater than endIndex it returns empty string("").
+let icecream = "Butter scotch"
+console.log(icecream.slice(0, 8)) //Butter s
+console.log(icecream.slice(5, 10)) //r sco
+console.log(icecream.slice(10)) //tch
+console.log(icecream.slice(-5)) //cotch
+console.log(icecream.slice(1, 1)) //""
+console.log(icecream.slice(-7, 10)) // sco
+console.log(icecream.slice(10, -7)) //""
+console.log(icecream.slice(5, 2)) //""
+
+//!6)substring(startIndex,endIndex)
+//@ extracts portion of a string and returns a new string.
+//@ extraction always takes place from left to right side.
+//@ startIndex is included whereas endIndex is excluded.
+//@ Negative index values are converted to zero.
+//@ If startIndex is greater than endIndex it swaps the index.
+icecream = "Butter scotch"
+console.log(icecream.substring(0, 8)) //Butter s
+console.log(icecream.substring(5, 10)) //r sco
+console.log(icecream.substring(10)) //tch
+console.log(icecream.substring(-5)) //Butter scotch
+console.log(icecream.substring(1, 1)) //""
+console.log(icecream.substring(-7, 10)) //Butter sco
+console.log(icecream.substring(10, -7)) //Butter sco
+console.log(icecream.substring(5, 2)) //tte
+
+//!7)replace(oldString,newString)
+//@ it replaces only the first occurence of the oldString with a newString
+//@ replaceAll() - replaces all the occurences of the oldString with a newString.
+let something = "I HATE MYSELF I HATE MYSELF";
+console.log(something.replace("HATE","LOVE")) //I LOVE MYSELF I HATE MYSELF
+console.log(something.replaceAll("HATE","LOVE")) //I LOVE MYSELF I LOVE MYSELF
