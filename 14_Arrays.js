@@ -140,28 +140,123 @@
 // supports negative indexing
 // modifies original array
 
-let superHero = ["Spiderman", "Shaktiman"]
-console.log(superHero) //['Spiderman', 'Shaktiman']
+// let superHero = ["Spiderman", "Shaktiman"]
+// console.log(superHero) //['Spiderman', 'Shaktiman']
 
 //@Adding
-superHero.splice(1, 0, "IronMan", "Thor")
-console.log(superHero) //['Spiderman', 'IronMan', 'Thor', 'Shaktiman']
+// superHero.splice(1, 0, "IronMan", "Thor")
+// console.log(superHero) //['Spiderman', 'IronMan', 'Thor', 'Shaktiman']
 
 //@Delete
-superHero.splice(0, 2)
-console.log(superHero) //['Thor', 'Shaktiman']
+// superHero.splice(0, 2)
+// console.log(superHero) //['Thor', 'Shaktiman']
 
 //@Update
-superHero.splice(1, 1, "Batman")
-console.log(superHero) // ['Thor', 'Batman']
+// superHero.splice(1, 1, "Batman")
+// console.log(superHero) // ['Thor', 'Batman']
 
 //@Negative Indexing
-superHero.splice(-2, 1, "Superman", "Hulk", "AquaMan")
-console.log(superHero) //['Superman', 'Hulk', 'AquaMan', 'Batman']
+// superHero.splice(-2, 1, "Superman", "Hulk", "AquaMan")
+// console.log(superHero) //['Superman', 'Hulk', 'AquaMan', 'Batman']
 
 //@Extra
-superHero.splice(1, 10, "Hanuman")
-console.log(superHero) //['Superman', 'Hanuman']
+// superHero.splice(1, 10, "Hanuman")
+// console.log(superHero) //['Superman', 'Hanuman']
 
+//! Higher Order Methods
+// accept another function as an argument.
+// used to simplify looping.
+// commonly used in modern js and react application.
 
+//!1)forEach(fn(element,index,array))
+// itterates over the elements of an array and perform specific operation on each element.
+// it cannot return values if returned it gives undefined.
+//@Example 1:
+// let hollywoodMovies = ["HarryPotter", "Doomsday", "Dune", "Titanic"]
+// hollywoodMovies.forEach((movie, index, array) => {
+//   console.log(movie + " 🤩")
+//   console.log(movie.toUpperCase())
+//   console.log(movie.length)
+//   console.log(movie.at(0))
+//   console.log(index)
+//   console.log(array)
+// })
+
+//@Example 2:
+// let forEachOutput = hollywoodMovies.forEach((movie) => {
+//   return movie + " 💖"
+// })
+// console.log(forEachOutput)
+
+//!2)map(fn(element,index,array))
+// itterates over the elements of an array and perform specific operation on each element.
+// it returns an array of transformed elements
+//@Example 1:
+// hollywoodMovies = ["HarryPotter", "Doomsday", "Dune", "Titanic"]
+// hollywoodMovies.map((movie, index, array) => {
+//   console.log(movie + " 🤩")
+//   console.log(movie.toUpperCase())
+//   console.log(movie.length)
+//   console.log(movie.at(0))
+//   console.log(index)
+//   console.log(array)
+// })
+
+//@Example 2:
+// let mapOutput = hollywoodMovies.map((movie) => {
+//   return movie + " 💖"
+// })
+// console.log(mapOutput)
+
+//!3)filter(fn(element,index,array))
+// returns an array of all the elements that satsify a condition
+// if none of the array elements satisfy the condition it return empty array.
+//@Example:
+// let marks = [55, 85, 75, 15, 35]
+// let filteredMarks = marks.filter((value) => {
+//   return value > 50
+// })
+// console.log(filteredMarks) //[55,85,75]
+
+//!4)find(fn(element,index,array))
+// return the first occurence of the element that satsify the condition.
+// if none of the array elements satisfy the condition it return undefined.
+//@Example
+// let findMark = marks.find((value) => {
+//   return value > 50
+// })
+// console.log(findMark) //55
+
+//!5)some(fn(element,index,array))
+// returns true if atleast one of the array element satisfy the condition
+// if none of the array elements satsify the condition it returns false
+//@Example:
+// let someMarks = marks.some((value) => {
+//   return value > 50
+// })
+// console.log(someMarks) //true
+
+//!6)every(fn(element,index,array))
+// returns true if all of the array element satisfy the condition else returns false
+//@Example:
+// let everyMarks = marks.every((value) => {
+//   return value > 50
+// })
+// console.log(everyMarks) //false
+
+//!7)reduce(fn(accumulator,element,index,array),initialValue)
+// used to tranform entire array into a single value.
+//@Example :
+// let numbers = [1, 2, 3, 4, 5]
+// let output = numbers.reduce((sum, element, index, array) => {
+//   return sum += element
+// }, 0)
+// console.log(output)
+
+//!8)sort(compareFn)
+// sorts the array elements in ascending order
+//@Example :
+// let marks = [55, 85, 300, 75, 25, 35, 200]
+// console.log(marks.sort((a, b) => a - b)) //[25, 35, 55, 75, 85, 200, 300]
+// console.log(marks.sort((a, b) => b - a)) //[300, 200, 85, 75, 55, 35, 25]
 
